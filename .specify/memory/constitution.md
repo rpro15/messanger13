@@ -1,50 +1,203 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
 
-## Core Principles
+## 📋 **Полный исправленный constitution.md:**
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+```markdown
+# Конституция проекта: Connect
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+## 🏛️ Управление (Governance)
+**ВЕРСИЯ КОНСТИТУЦИИ:** 1.0.0  
+**ПОСЛЕДНЕЕ ИЗМЕНЕНИЕ:** 2024-01-15  
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Процесс изменений:
+1. Изменения через Pull Request
+2. Review 2+ участников
+3. Версионирование по SemVer
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+## 🎯 Цель проекта
+Создать современное приложение для социальных связей и коммуникации с акцентом на приватность и удобство.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+## 🛠️ Технологический стек
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Фронтенд
+- **React 18** с TypeScript
+- **Vite** для сборки
+- **Tailwind CSS** для стилей
+- **Socket.io-client** для WebSocket
+- **React Router v6** для навигации
+- **Zustand** или **React Query** для состояния
+- **date-fns** для работы с датами
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Бэкенд
+- **Node.js** + **Express**
+- **Socket.io** для real-time коммуникации
+- **PostgreSQL** (для начала можно SQLite)
+- **Prisma** ORM для работы с БД
+- **JWT** для аутентификации
+- **bcrypt** для хеширования паролей
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Общие правила
+- **TypeScript строгий режим** включен
+- **ESLint** + **Prettier** с конфигом AirBnB
+- **Компоненты** только функциональные с хуками
+- **Мобильный-first** подход в дизайне
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## 📁 Структура проекта
+Connect/
+├── client/                    # React приложение
+│   ├── src/
+│   │   ├── components/       # UI компоненты
+│   │   ├── pages/           # Страницы приложения
+│   │   ├── hooks/           # Кастомные хуки
+│   │   ├── stores/          # Zustand сторы
+│   │   ├── utils/           # Утилиты
+│   │   └── types/           # TypeScript типы
+│   └── public/              # Статические файлы
+├── server/                   # Node.js сервер
+│   ├── src/
+│   │   ├── controllers/     # Контроллеры API
+│   │   ├── routes/          # Маршруты Express
+│   │   ├── middleware/      # Промежуточное ПО
+│   │   ├── models/          # Модели Prisma
+│   │   ├── sockets/         # WebSocket логика
+│   │   └── utils/           # Серверные утилиты
+│   └── prisma/              # Схемы и миграции БД
+├── shared/                   # Общий код
+│   ├── types/               # Общие TypeScript типы
+│   └── utils/               # Общие утилиты
+└── docs/                    # Документация
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+## 🎨 UI/UX принципы
+1. **Минимализм** — интерфейс не перегружен элементами
+2. **Тёмная тема** как основная (со светлой опционально)
+3. **Быстрая загрузка** — < 2 секунд на мобильном соединении
+4. **Доступность** (a11y) — поддержка скринридеров, клавиатурной навигации
+5. **Консистентность** — единая дизайн-система во всём приложении
+6. **Mobile-first** — сначала для мобильных, затем адаптация для десктопа
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+## 🔐 Безопасность и приватность
+1. **E2E шифрование** сообщений (добавить в v2.0)
+2. **Пароли** хешируются с солью (bcrypt, 10 раундов)
+3. **Минимальные данные** — собираем только необходимое
+4. **GDPR compliance** — архитектура готова к требованиям GDPR
+5. **Регулярные аудиты** безопасности (раз в квартал)
+6. **HTTPS обязателен** в продакшене
+7. **CORS политики** строго ограничены
+8. **Rate limiting** на все публичные эндпоинты
+
+## 📝 Код-стайл и стандарты
+
+### Именование
+- **Компоненты React:** `PascalCase` (`MessageList.tsx`, `UserProfile.tsx`)
+- **Функции/методы:** `camelCase` (`getUserData()`, `validateEmail()`)
+- **Кастомные хуки:** `camelCase` с префиксом `use` (`useAuth.ts`, `useWebSocket.ts`)
+- **Константы:** `UPPER_SNAKE_CASE` (`API_BASE_URL`, `MAX_MESSAGE_LENGTH`)
+- **Файлы:** `kebab-case` для не-React файлов (`auth-service.ts`, `date-utils.ts`)
+- **Интерфейсы/Типы:** `PascalCase` с префиксом `I` (опционально) (`IUser`, `IMessage`)
+
+### Организация импортов
+```typescript
+// 1. Внешние зависимости (node_modules)
+import React from 'react';
+import { useSelector } from 'react-redux';
+
+// 2. Внутренние абсолютные импорты (алиасы)
+import { useAuth } from '@/hooks/useAuth';
+import { API_BASE_URL } from '@/constants/config';
+
+// 3. Внутренние относительные импорты
+import { MessageItem } from './MessageItem';
+import { formatDate } from '../utils/dateUtils';
+
+// 4. Стили и ресурсы
+import './MessageList.css';
+import styles from './MessageList.module.css';
+
+
+## 📱 Функциональность
+
+### v1.0 (MVP)
+1. Аутентификация — регистрация, вход, выход
+2. Профиль пользователя — аватар, статус, основная информация
+3. Поиск — поиск пользователей по имени, email
+4. Личные сообщения — текст в реальном времени
+5. Статусы — онлайн/офлайн с временем последней активности
+6. Уведомления — десктоп и браузерные уведомления
+
+### v1.1
+1. Групповые чаты — создание, управление, участники
+2. Медиафайлы — изображения, документы (до 10MB)
+3. Голосовые сообщения — запись и отправка
+4. Реакции — эмодзи-реакции на сообщения
+5. Цитирование — ответ на конкретные сообщения
+
+### v1.2
+1. Видеозвонки — WebRTC (P2P)
+2. Сквозное шифрование — дополнительный уровень безопасности
+3. Каналы/комнаты — публичные и приватные
+4. Боты — интеграция с внешними сервисами
+5. API для разработчиков — REST + WebSocket
+
+# 📊 Производительность
+
+### Целевые метрики
+- FCP (First Contentful Paint): < 1.5 секунд
+- LCP (Largest Contentful Paint): < 2.5 секунд
+- TTI (Time to Interactive): < 3.5 секунд
+- Сообщения: задержка < 100 мс
+- Статусы онлайн: обновление < 1 секунды
+
+### Оптимизации
+- Code splitting — разделение сборки по роутам
+- Lazy loading — компонентов и библиотек
+- Кеширование — статики, API ответов
+- Изображения — формат WebP, lazy loading
+- Бандл анализ — регулярный аудит размера бандла
+
+## 🚀 Деплой и DevOps
+
+### Среды
+1. Development — локальная разработка
+2. Staging — предпродакшен для тестирования
+3. Production — продакшен с мониторингом
+
+
+### CI/CD
+- Автоматические тесты при каждом пуше
+- Линтинг и проверка типов перед сборкой
+- Деплой на staging после мержа в develop
+- Деплой на production через теги (семантическое версионирование)
+
+### Мониторинг
+- Логи — структурированные логи (JSON)
+- Метрики — производительность, ошибки, использование
+- Трассировка — распределённая трассировка запросов
+- Alerting — уведомления о критических проблемах
+
+## 💬 Работа с AI (Cursor)
+
+### Общие правила
+1. Язык общения — русский для обсуждения, английский для кода
+2. Следование конституции — AI должен соблюдать все принципы этого документа
+3. Документация — AI должен документировать сложные решения в .specify/memory/
+
+### Когда обращаться к AI
+1. Архитектурные решения — обсуждение подходов, технологий
+2. Сложная логика — помощь в реализации нетривиальных функций
+3. Оптимизация — улучшение производительности существующего кода
+4. Рефакторинг — улучшение читаемости и поддерживаемости
+5. Тестирование — помощь в написании качественных тестов
+
+### Чего не делать
+1. Не слепо копировать код — понимать каждую строку
+2. Не нарушать принципы — даже если AI предлагает "быстрое решение"
+3. Не игнорировать безопасность — всегда проверять security implications
+4. Не создавать техдолг — исправлять проблемы сразу, а не откладывать
+
+## 📈 Метрики успеха
+
+### Бизнес-метрики
+- DAU/MAU > 30% (Daily/Monthly Active Users ratio)
+- Время в приложении > 15 минут в день
+- Retention > 40% на 7-й день
+- Конверсия регистрации > 25%
