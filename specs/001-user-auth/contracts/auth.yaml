@@ -1,0 +1,144 @@
+openapi: 3.0.3
+info:
+  title: Connect Auth API
+  version: 1.0.0
+  description: HTTP API for user authentication (feature 001-user-auth).
+servers:
+  - url: https://api.connect.local
+paths:
+  /auth/register:
+    post:
+      summary: Register a new user with email and password
+      operationId: registerUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  userId:
+                    type: string
+                    format: uuid
+                  email:
+                    type: string
+                    format: email
+                  token:
+                    type: string
+                    description: JWT access token
+        '400':
+          description: Invalid input (e.g. weak password, email already in use)
+        '429':
+          description: Too many registration attempts
+  /auth/login:
+    post:
+      summary: Login with email and password
+      operationId: loginUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    description: JWT access token
+                  refreshToken:
+                    type: string
+                    description: Optional refresh token
+        '401':
+          description: Invalid credentials
+        '423':
+          description: Account temporarily locked due to too many failed attempts
+        '429':
+          description: Too many login attempts (rate limited)
+  /auth/logout:
+    post:
+      summary: Logout current user
+      operationId: logoutUser
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Logged out successfully
+        '401':
+          description: Not authenticated
+  /auth/password/forgot:
+    post:
+      summary: Request password reset
+      operationId: requestPasswordReset
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+      responses:
+        '202':
+          description: Reset email will be sent if account exists
+        '429':
+          description: Too many reset requests
+  /auth/password/reset:
+    post:
+      summary: Reset password using token
+      operationId: resetPassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, password]
+              properties:
+                token:
+                  type: string
+                password:
+                  type: string
+                  format: password
+      responses:
+        '200':
+          description: Password reset successfully
+        '400':
+          description: Invalid or expired token
+securitySchemes:
+  bearerAuth:
+    type: http
+    scheme: bearer
+    bearerFormat: JWT
+

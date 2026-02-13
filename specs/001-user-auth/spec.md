@@ -5,6 +5,13 @@
 **Status**: Draft  
 **Input**: User description: "$ARGUMENTS"
 
+## Clarifications
+
+### Session 2026-02-13
+
+- Q: What is the primary authentication method for messenger13 at launch? → A: Email + password as the primary method, with social logins potentially added later.
+- Q: How are passwords stored and how is login protected at launch? → A: Passwords are stored as salted bcrypt/argon2 hashes with minimum complexity requirements and rate limiting/lockout to mitigate brute-force attacks.
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--
@@ -84,16 +91,20 @@
 
 ### Functional Requirements
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-001**: System MUST allow users to create accounts using email and password.
+- **FR-002**: System MUST validate email addresses (format and uniqueness).
+- **FR-003**: Users MUST be able to reset their password via a secure email-based flow.
+- **FR-004**: System MUST persist user authentication-related preferences (e.g., remember me, session duration choices where applicable).
+- **FR-005**: System MUST log all security-relevant events (logins, failed logins, password resets, account lockouts).
 
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
+- **FR-006**: System MUST authenticate users via classic email + password as the primary method, with the architecture allowing future addition of social login providers.
 - **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+
+- **SEC-001**: System MUST store all user passwords as salted bcrypt or argon2 hashes; plaintext passwords MUST never be stored or logged.
+- **SEC-002**: System MUST enforce minimum password complexity requirements (length and character variety) as defined by security guidelines.
+- **SEC-003**: System MUST implement rate limiting and/or temporary account lockout after repeated failed login attempts to mitigate brute-force attacks.
 
 ### Key Entities *(include if feature involves data)*
 
